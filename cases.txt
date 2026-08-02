@@ -1,0 +1,95 @@
+"use client";
+
+import { FadeIn } from "@/components/FadeIn";
+import { motion } from "framer-motion";
+
+const cases = [
+  {
+    company: "Автосалон",
+    metric: "+340%",
+    label: "рост обработки лидов",
+    rows: [
+      { label: "Время отклика", value: "3 мин → мгновенно" },
+      { label: "Конверсия", value: "12% → 41%" },
+      { label: "Экономия", value: "2.4 млн ₽/год" },
+    ],
+  },
+  {
+    company: "Клиника",
+    metric: "-68%",
+    label: "снижение нагрузки на администраторов",
+    rows: [
+      { label: "Записей/день", value: "45 → 120" },
+      { label: "Недозвоны", value: "34% → 4%" },
+      { label: "Экономия", value: "1.8 млн ₽/год" },
+    ],
+  },
+  {
+    company: "Производство",
+    metric: "24/7",
+    label: "приём заявок без остановки",
+    rows: [
+      { label: "Скорость обработки", value: "4 часа → 2 мин" },
+      { label: "Точность данных", value: "72% → 98%" },
+      { label: "Экономия", value: "4.1 млн ₽/год" },
+    ],
+  },
+];
+
+export function Cases() {
+  return (
+    <section id="cases" className="bg-bg-warm py-[120px]">
+      <div className="container mx-auto max-w-[1200px] px-8">
+        <FadeIn>
+          <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.08em] text-text-tertiary">
+            Кейсы
+          </span>
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <h2 className="mb-5 max-w-[600px] text-[clamp(32px,4vw,48px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            Результаты в цифрах
+          </h2>
+        </FadeIn>
+        <FadeIn delay={0.2}>
+          <p className="mb-[60px] max-w-[520px] text-[17px] leading-relaxed text-text-secondary">
+            Что изменилось после внедрения цифровых сотрудников.
+          </p>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {cases.map((c, i) => (
+            <FadeIn key={c.company} delay={0.1 * i}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl border border-border bg-surface p-8 transition-colors hover:border-text-tertiary hover:shadow-lg"
+              >
+                <div className="mb-4 text-xs font-semibold uppercase tracking-[0.05em] text-text-tertiary">
+                  {c.company}
+                </div>
+                <div className="mb-2 text-[42px] font-semibold leading-none tracking-[-0.02em] text-text-primary">
+                  {c.metric}
+                </div>
+                <div className="mb-6 text-sm text-text-secondary">{c.label}</div>
+                <div className="h-px bg-border" />
+                <div className="mt-5 space-y-1.5">
+                  {c.rows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex justify-between text-[13px]"
+                    >
+                      <span className="text-text-secondary">{row.label}</span>
+                      <span className="font-medium text-text-primary">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,81 @@
+"use client";
+
+import { FadeIn } from "@/components/FadeIn";
+
+const chainItems = [
+  {
+    title: "Входящее сообщение",
+    desc: "Клиент пишет в Telegram, WhatsApp, email или звонит",
+  },
+  {
+    title: "AI анализирует контекст",
+    desc: "Определяет намерение, тональность и срочность запроса",
+  },
+  {
+    title: "Проверка CRM",
+    desc: "Извлекает историю взаимодействий и данные клиента",
+  },
+  {
+    title: "Создание задачи",
+    desc: "Формирует поручение с нужным приоритетом и дедлайном",
+  },
+  {
+    title: "Запись клиента",
+    desc: "Бронирует слот в календаре, отправляет подтверждение",
+  },
+  {
+    title: "Уведомление команды",
+    desc: "Оповещает ответственных в нужном канале коммуникации",
+  },
+  {
+    title: "Запуск автоматизаций",
+    desc: "Активирует связанные процессы и триггеры",
+  },
+];
+
+export function HowItWorks() {
+  return (
+    <section id="how" className="bg-bg-warm py-[120px]">
+      <div className="container mx-auto max-w-[1200px] px-8">
+        <FadeIn>
+          <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.08em] text-text-tertiary">
+            Как работает
+          </span>
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <h2 className="mb-5 max-w-[600px] text-[clamp(32px,4vw,48px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            Цепочка интеллектуальных действий
+          </h2>
+        </FadeIn>
+        <FadeIn delay={0.2}>
+          <p className="mb-[60px] max-w-[520px] text-[17px] leading-relaxed text-text-secondary">
+            Каждое сообщение проходит через систему принятия решений,
+            интегрированную с вашей инфраструктурой.
+          </p>
+        </FadeIn>
+
+        <div className="mx-auto max-w-[700px]">
+          {chainItems.map((item, i) => (
+            <FadeIn key={item.title} delay={0.1 * i}>
+              <div className="flex items-stretch">
+                <div className="flex w-12 flex-col items-center">
+                  <div className="h-full w-px bg-border" />
+                  <div className="relative z-10 -my-3 h-3 w-3 rounded-full border-2 border-border bg-surface transition-all group-hover:bg-accent group-hover:border-accent" />
+                  <div className="h-full w-px bg-border" />
+                </div>
+                <div className="mb-4 ml-4 flex-1 rounded-xl border border-border bg-surface p-5 transition-all hover:translate-x-2 hover:border-text-tertiary hover:shadow-sm">
+                  <div className="mb-1 text-[15px] font-semibold text-text-primary">
+                    {item.title}
+                  </div>
+                  <div className="text-[13px] leading-relaxed text-text-secondary">
+                    {item.desc}
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

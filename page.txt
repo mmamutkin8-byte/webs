@@ -1,0 +1,29 @@
+import { Navigation } from "@/components/Navigation";
+import { Hero } from "@/sections/Hero";
+import { Problem } from "@/sections/Problem";
+import { HowItWorks } from "@/sections/HowItWorks";
+import { Capabilities } from "@/sections/Capabilities";
+import { Cases } from "@/sections/Cases";
+import { Industries } from "@/sections/Industries";
+import { Process } from "@/sections/Process";
+import { Advantages } from "@/sections/Advantages";
+import { CTA } from "@/sections/CTA";
+import { Footer } from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <main>
+      <Navigation />
+      <Hero />
+      <Problem />
+      <HowItWorks />
+      <Capabilities />
+      <Cases />
+      <Industries />
+      <Process />
+      <Advantages />
+      <CTA />
+      <Footer />
+    </main>
+  );
+}
